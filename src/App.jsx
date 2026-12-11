@@ -26,9 +26,22 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [query, setQuery] = useState("");
 
-  // TODO 1: проверка полей и добавление нового клиента
   const handleAdd = (event) => {
     event.preventDefault();
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    if (!trimmedName || !trimmedEmail) return;
+
+    const newClient = {
+      id: crypto.randomUUID(),
+      name: trimmedName,
+      email: trimmedEmail,
+      active: true,
+    };
+    setClients((prev) => [...prev, newClient]);
+    setName("");
+    setEmail("");
   };
   // TODO 2: удаление клиента по id через filter
   const handleRemove = (id) => {};
