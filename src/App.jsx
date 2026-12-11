@@ -46,8 +46,13 @@ export default function App() {
   const handleRemove = (id) => {
     setClients((prev) => prev.filter((client) => client.id !== id));
   };
-  // TODO 3: изменение статуса через map и новый объект
-  const toggleStatus = (id) => {};
+  const toggleStatus = (id) => {
+    setClients((prev) =>
+      prev.map((client) =>
+        client.id === id ? { ...client, active: !client.active } : client
+      )
+    );
+  };
   const normalizedQuery = query.trim().toLowerCase();
   const visibleClients = clients.filter((client) =>
     client.name.toLowerCase().includes(normalizedQuery)
