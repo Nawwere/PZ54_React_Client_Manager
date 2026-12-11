@@ -25,6 +25,7 @@ export default function App() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [query, setQuery] = useState("");
+  const [onlyActive, setOnlyActive] = useState(false);
 
   const handleAdd = (event) => {
     event.preventDefault();
@@ -54,8 +55,10 @@ export default function App() {
     );
   };
   const normalizedQuery = query.trim().toLowerCase();
-  const visibleClients = clients.filter((client) =>
-    client.name.toLowerCase().includes(normalizedQuery)
+  const visibleClients = clients.filter(
+    (client) =>
+      (!onlyActive || client.active) &&
+      client.name.toLowerCase().includes(normalizedQuery)
   );
 
   return (
@@ -99,6 +102,15 @@ export default function App() {
               placeholder="Начните вводить имя"
             />
           </div>
+          <label>
+            <input
+              type="checkbox"
+              checked={onlyActive}
+              onChange={(event) => setOnlyActive(event.target.checked)}
+              style={{ width: "auto" }}
+            />
+            {" Только активные"}
+          </label>
           <span className="pill">Всего клиентов: {clients.length}</span>
         </div>
         <div aria-live="polite">
