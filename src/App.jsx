@@ -43,8 +43,9 @@ export default function App() {
     setName("");
     setEmail("");
   };
-  // TODO 2: удаление клиента по id через filter
-  const handleRemove = (id) => {};
+  const handleRemove = (id) => {
+    setClients((prev) => prev.filter((client) => client.id !== id));
+  };
   // TODO 3: изменение статуса через map и новый объект
   const toggleStatus = (id) => {};
   const normalizedQuery = query.trim().toLowerCase();
