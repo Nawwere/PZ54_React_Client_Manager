@@ -47,8 +47,10 @@ export default function App() {
   const handleRemove = (id) => {};
   // TODO 3: изменение статуса через map и новый объект
   const toggleStatus = (id) => {};
-  // TODO 4: поиск по имени через filter и includes
-  const visibleClients = clients;
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleClients = clients.filter((client) =>
+    client.name.toLowerCase().includes(normalizedQuery)
+  );
 
   return (
     <main className="shell">
